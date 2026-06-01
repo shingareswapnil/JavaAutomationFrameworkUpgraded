@@ -1,0 +1,15 @@
+# ====================================================================
+# Framework Configuration (src/main/resources/config/framework-config.yaml)
+# All values can be overridden at runtime via system properties:
+#   -Dbrowser=firefox -Dheadless=true -Denv=staging
+# ====================================================================
+
+browser: chrome
+headless: false
+implicitWait: 10          # seconds
+explicitWait: 20          # seconds
+pageLoadTimeout: 60       # seconds
+screenshotDir: target/screenshots
+reportDir: target/reports
+remoteExecution: false
+gridUrl: "http://localhost:4444/wd/hub"

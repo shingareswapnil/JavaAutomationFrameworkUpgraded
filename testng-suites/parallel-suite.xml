@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+  Parallel suite – runs each <test> block in its own thread.
+  thread-count controls the parallelism level.
+  Because DriverManager uses ThreadLocal<WebDriver>, parallel execution is safe.
+-->
+<suite name="Parallel Suite" parallel="tests" thread-count="4" verbose="1">
+
+    <listeners>
+        <listener class-name="com.automation.framework.listeners.TestListener"/>
+    </listeners>
+
+    <test name="Login Tests – Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.automation.tests.regression.LoginTest"/>
+        </classes>
+    </test>
+
+    <test name="Login Tests – Firefox">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="com.automation.tests.regression.LoginTest"/>
+        </classes>
+    </test>
+
+</suite>
